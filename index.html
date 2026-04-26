@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan SIMKEDA — UPT Bina Daksa Pasuruan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:#ffffff;--off:#f4f8ff;--teal:#00b8a9;--teal-l:#e0f7f6;--teal-m:#6dd5cc;
+  --blue:#1d7afc;--blue-l:#deeeff;--indigo:#5856eb;--indigo-l:#eeeeff;
+  --coral:#ff6b6b;--coral-l:#fff0f0;--amber:#f59e0b;--amber-l:#fff8e8;
+  --green:#22c55e;--green-l:#edfdf3;
+  --ink:#0d1b2a;--ink2:#2d4057;--ink3:#5c7389;--ink4:#8fa8bf;
+  --border:#d6e8f8;--border2:#b8d4ed;
+  --shadow:0 2px 12px rgba(29,122,252,.08);--shadow-lg:0 8px 40px rgba(29,122,252,.14);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--off);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:252px;background:var(--white);border-right:1.5px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;overflow:hidden;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s;}
+.sb-brand{padding:20px 18px 16px;background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);flex-shrink:0;}
+.sb-brand-row{display:flex;align-items:center;gap:10px;}
+.sb-icon{width:40px;height:40px;background:rgba(255,255,255,.25);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.sb-title{font-size:20px;font-weight:800;color:white;letter-spacing:-.5px;}
+.sb-sub{font-size:10px;color:rgba(255,255,255,.75);margin-top:6px;font-weight:500;}
+.sb-scroll{flex:1;overflow-y:auto;padding:10px;}
+.sb-scroll::-webkit-scrollbar{width:3px;}
+.sb-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.nav-lbl{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4);padding:14px 8px 5px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink3);transition:all .15s;border:1.5px solid transparent;margin-bottom:2px;}
+.nav-item:hover{background:var(--teal-l);color:var(--teal);}
+.nav-item.active{background:linear-gradient(135deg,var(--teal-l),var(--blue-l));color:var(--teal);border-color:var(--teal-m);}
+.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;padding:1px 7px;border-radius:20px;font-size:9px;font-weight:800;background:var(--teal);color:white;}
+.nav-badge.am{background:var(--amber);}
+.nav-badge.co{background:var(--coral);}
+.sb-foot{padding:12px 16px;border-top:1.5px solid var(--border);font-size:11px;color:var(--ink4);text-align:center;flex-shrink:0;}
+.ver{display:inline-block;background:var(--blue-l);color:var(--blue);padding:2px 10px;border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;margin-top:4px;}
+
+/* TOPBAR (mobile) */
+.topbar{display:none;position:fixed;top:0;left:0;right:0;z-index:300;background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 100%);padding:0 16px;height:56px;align-items:center;justify-content:space-between;box-shadow:0 2px 16px rgba(0,184,169,.25);}
+.topbar-title{font-size:17px;font-weight:800;color:white;}
+.topbar-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.2);border:none;cursor:pointer;font-size:18px;color:white;display:flex;align-items:center;justify-content:center;}
+
+/* BOTTOM NAV (mobile) */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:300;background:var(--white);border-top:1.5px solid var(--border);box-shadow:0 -4px 20px rgba(29,122,252,.1);}
+.bnav-inner{display:flex;justify-content:space-around;padding:6px 0 env(safe-area-inset-bottom,6px);}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;cursor:pointer;border-radius:10px;font-size:10px;font-weight:700;color:var(--ink4);transition:color .15s;border:none;background:none;}
+.bn-item.active{color:var(--teal);}
+.bn-icon{font-size:20px;}
+
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(13,27,42,.4);z-index:199;backdrop-filter:blur(3px);}
+.overlay.show{display:block;}
+
+/* MAIN */
+.main{margin-left:252px;min-height:100vh;}
+.section{display:none;animation:fadeUp .28s ease both;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#00b8a9 0%,#1d7afc 60%,#5856eb 100%);padding:52px 48px 44px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(255,255,255,.07) 0%,transparent 60%);}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);padding:5px 14px;border-radius:20px;margin-bottom:18px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:white;}
+.hero h1{font-size:42px;font-weight:800;letter-spacing:-1.5px;line-height:1.07;color:white;margin-bottom:14px;}
+.hero h1 em{font-style:normal;color:rgba(255,255,255,.7);font-weight:400;font-size:30px;display:block;}
+.hero-desc{font-size:14.5px;color:rgba(255,255,255,.85);line-height:1.7;max-width:520px;margin-bottom:28px;}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.17);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);padding:8px 16px;border-radius:24px;color:white;font-size:13px;font-weight:700;}
+.chip-num{font-size:22px;font-weight:800;}
+
+/* PAGE */
+.pg{padding:36px 48px;max-width:960px;}
+.pg-hdr{display:flex;align-items:flex-start;gap:16px;padding-bottom:22px;margin-bottom:28px;border-bottom:2px solid var(--border);}
+.pg-icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.pg-title{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-bottom:5px;}
+.pg-sub{font-size:13.5px;color:var(--ink3);line-height:1.6;}
+
+/* CARD */
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s;}
+.card:hover{box-shadow:var(--shadow-lg);border-color:var(--border2);}
+.card-title{font-size:14.5px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-body{font-size:13.5px;color:var(--ink3);line-height:1.75;}
+
+/* QUICK GRID */
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+.qcard{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--shadow);}
+.qcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--teal);}
+.qi{font-size:32px;margin-bottom:10px;}
+.ql{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:4px;}
+.qr{font-size:11px;color:var(--ink4);font-weight:600;}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column;}
+.fi{display:flex;gap:14px;align-items:stretch;}
+.fl{display:flex;flex-direction:column;align-items:center;width:30px;flex-shrink:0;}
+.fd{width:14px;height:14px;border-radius:50%;margin-top:12px;flex-shrink:0;border:2.5px solid white;box-shadow:0 0 0 3px currentColor;}
+.fc-line{flex:1;width:2.5px;background:var(--border);margin:4px 0;border-radius:2px;}
+.fi:last-child .fc-line{display:none;}
+.fc{flex:1;background:var(--off);border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:8px;}
+.fn{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:3px;}
+.fd2{font-size:12.5px;color:var(--ink3);line-height:1.5;}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;}
+.step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1.5px solid var(--border);}
+.step:last-child{border-bottom:none;}
+.sn{width:30px;height:30px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--teal),var(--blue));color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;font-family:'JetBrains Mono',monospace;box-shadow:0 3px 10px rgba(0,184,169,.3);}
+.st{font-size:13.5px;font-weight:700;margin-bottom:4px;color:var(--ink);}
+.sd{font-size:12.5px;color:var(--ink3);line-height:1.6;}
+
+/* ALERTS */
+.alert{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;margin:14px 0;font-size:13px;line-height:1.65;font-weight:500;}
+.ai{font-size:18px;flex-shrink:0;margin-top:1px;}
+.al-info{background:var(--blue-l);border:1.5px solid #b3d4ff;color:#1a5fbf;}
+.al-warn{background:var(--amber-l);border:1.5px solid #fdd28a;color:#92580a;}
+.al-danger{background:var(--coral-l);border:1.5px solid #ffbbbb;color:#c0392b;}
+.al-ok{background:var(--green-l);border:1.5px solid #86efac;color:#166534;}
+
+/* TABLE */
+.tw{border-radius:var(--r);overflow:hidden;border:1.5px solid var(--border);margin-bottom:4px;}
+.t{width:100%;border-collapse:collapse;font-size:13px;}
+.t th{padding:11px 14px;text-align:left;background:linear-gradient(135deg,var(--teal-l),var(--blue-l));color:var(--ink2);font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-bottom:1.5px solid var(--border);}
+.t td{padding:11px 14px;color:var(--ink3);border-bottom:1px solid var(--border);font-weight:500;vertical-align:top;}
+.t tr:last-child td{border-bottom:none;}
+.t tr:hover td{background:var(--off);}
+
+/* BADGE */
+.b{display:inline-block;padding:3px 9px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.5px;}
+.b-r{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;}
+.b-o{background:var(--green-l);color:#15803d;border:1px solid #86efac;}
+
+/* PIN GRID */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.pcard{background:var(--white);border:2px solid var(--border);border-radius:var(--r);padding:20px 16px;text-align:center;box-shadow:var(--shadow);transition:all .2s;}
+.pcard:hover{box-shadow:var(--shadow-lg);}
+.pe{font-size:30px;margin-bottom:8px;}
+.pr{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;color:var(--ink3);}
+.pc{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;letter-spacing:6px;margin-bottom:8px;background:linear-gradient(135deg,var(--teal),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.pd{font-size:11.5px;color:var(--ink4);font-weight:500;line-height:1.5;}
+
+/* KV GRID */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.kv{background:var(--off);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;}
+.kk{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink4);margin-bottom:5px;}
+.kval{font-size:13px;font-weight:700;color:var(--ink2);}
+
+/* VITAL */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+.vcard{background:var(--white);border:2px solid var(--border);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow);}
+.vlbl{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink4);margin-bottom:8px;}
+.vval{font-size:17px;font-weight:800;margin-bottom:4px;}
+.vnote{font-size:11px;color:var(--ink4);font-weight:600;}
+.vn{color:#22c55e;}.vw{color:#f59e0b;}.vd{color:#ff6b6b;}
+
+/* ACCORDION */
+.acc{border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow);}
+.acc-h{padding:15px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:var(--white);font-size:13.5px;font-weight:700;color:var(--ink);transition:background .15s;}
+.acc-h:hover{background:var(--off);}
+.acc-arr{font-size:12px;color:var(--ink4);transition:transform .25s;}
+.acc.open .acc-arr{transform:rotate(180deg);}
+.acc-b{display:none;padding:16px 18px;font-size:13.5px;color:var(--ink3);line-height:1.75;border-top:1.5px solid var(--border);background:var(--off);}
+.acc.open .acc-b{display:block;}
+
+/* ROLE TABS */
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+.rtab{padding:8px 16px;border-radius:10px;cursor:pointer;border:2px solid var(--border);background:var(--white);font-size:13px;font-weight:700;color:var(--ink3);transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:var(--shadow);}
+.rtab:hover{border-color:var(--teal);color:var(--teal);}
+.rtab.active{background:linear-gradient(135deg,var(--teal),var(--blue));border-color:transparent;color:white;box-shadow:0 4px 15px rgba(0,184,169,.3);}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;background:var(--teal-l);color:var(--teal);border:1.5px solid var(--teal-m);margin:3px;}
+
+/* STATUS */
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.sp{padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;}
+.sg{background:var(--green-l);border:1.5px solid #86efac;color:#15803d;}
+.sa{background:var(--amber-l);border:1.5px solid #fcd34d;color:#92400e;}
+.sc{background:var(--coral-l);border:1.5px solid #fca5a5;color:#b91c1c;}
+.sb2{background:var(--blue-l);border:1.5px solid #93c5fd;color:#1e40af;}
+
+/* CODE */
+code{font-family:'JetBrains Mono',monospace;background:var(--blue-l);color:var(--blue);padding:2px 7px;border-radius:5px;font-size:12px;font-weight:600;}
+
+/* TWO COL */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* ICON COLORS */
+.ic-t{background:var(--teal-l);color:var(--teal);}
+.ic-b{background:var(--blue-l);color:var(--blue);}
+.ic-i{background:var(--indigo-l);color:var(--indigo);}
+.ic-c{background:var(--coral-l);color:var(--coral);}
+.ic-a{background:var(--amber-l);color:var(--amber);}
+.ic-g{background:var(--green-l);color:var(--green);}
+
+/* FAQ */
+.faqsearch{display:flex;align-items:center;gap:10px;background:var(--white);border:2px solid var(--border);border-radius:12px;padding:11px 16px;margin-bottom:20px;box-shadow:var(--shadow);}
+.faqsearch input{flex:1;border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--ink);background:none;}
+.faqsearch input::placeholder{color:var(--ink4);}
+
+hr{border:none;border-top:1.5px solid var(--border);margin:22px 0;}
+
+/* ===== RESPONSIVE ===== */
+
+/* TABLET 769–1024 */
+@media(max-width:1024px) and (min-width:769px){
+  .sidebar{width:216px;}
+  .main{margin-left:216px;}
+  .hero{padding:40px 32px 36px;}
+  .hero h1{font-size:34px;}
+  .pg{padding:28px 32px;}
+  .qgrid{grid-template-columns:repeat(2,1fr);}
+  .vgrid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* MOBILE ≤768 */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);box-shadow:none;width:280px;}
+  .sidebar.open{transform:translateX(0);box-shadow:8px 0 40px rgba(13,27,42,.2);}
+  .topbar{display:flex;}
+  .bnav{display:block;}
+  .main{margin-left:0;padding-top:56px;padding-bottom:76px;}
+  .hero{padding:28px 20px 28px;}
+  .hero h1{font-size:28px;letter-spacing:-1px;}
+  .hero h1 em{font-size:20px;}
+  .hero-desc{font-size:13.5px;}
+  .hero-chips{gap:8px;}
+  .chip{padding:6px 12px;font-size:12px;}
+  .chip-num{font-size:18px;}
+  .pg{padding:20px 16px;}
+  .pg-hdr{gap:12px;}
+  .pg-icon{width:44px;height:44px;font-size:20px;border-radius:12px;}
+  .pg-title{font-size:20px;}
+  .qgrid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .qi{font-size:26px;}
+  .vgrid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .kgrid{grid-template-columns:1fr;}
+  .pgrid{grid-template-columns:1fr;}
+  .sgrid{grid-template-columns:1fr;}
+  .twocol{grid-template-columns:1fr;}
+  .rtabs{gap:6px;}
+  .rtab{padding:7px 12px;font-size:12px;}
+  .tw{overflow-x:auto;}
+  .t{min-width:440px;}
+  .card{padding:16px;}
+  .acc-h{padding:13px 14px;font-size:13px;}
+}
+
+@media(max-width:380px){
+  .qgrid{grid-template-columns:1fr;}
+  .hero h1{font-size:24px;}
+  .pc{font-size:24px;letter-spacing:4px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR mobile -->
+<header class="topbar" id="topbar">
+  <div class="topbar-title">🏥 SIMKEDA</div>
+  <button class="topbar-btn" onclick="toggleSb()">☰</button>
+</header>
+
+<div class="overlay" id="overlay" onclick="toggleSb()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-row"><div class="sb-icon">🏥</div><div class="sb-title">SIMKEDA</div></div>
+    <div class="sb-sub">Panduan Pengguna Interaktif · UPT Bina Daksa Pasuruan</div>
+  </div>
+  <div class="sb-scroll">
+    <div class="nav-lbl">Mulai di Sini</div>
+    <div class="nav-item active" onclick="go('beranda')"><span class="nav-icon">🏠</span>Beranda</div>
+    <div class="nav-item" onclick="go('login')"><span class="nav-icon">🔐</span>Login & Peran</div>
+    <div class="nav-lbl">Fitur Utama</div>
+    <div class="nav-item" onclick="go('dashboard')"><span class="nav-icon">📊</span>Dashboard</div>
+    <div class="nav-item" onclick="go('datapm')"><span class="nav-icon">👥</span>Data PM<span class="nav-badge">Import</span></div>
+    <div class="nav-item" onclick="go('antrian')"><span class="nav-icon">🔢</span>Antrian</div>
+    <div class="nav-item" onclick="go('pengukuran')"><span class="nav-icon">📋</span>Pengukuran Awal</div>
+    <div class="nav-item" onclick="go('dokter')"><span class="nav-icon">🩺</span>Periksa Dokter</div>
+    <div class="nav-item" onclick="go('asesmen')"><span class="nav-icon">📝</span>Asesmen Awal<span class="nav-badge am">Baru</span></div>
+    <div class="nav-item" onclick="go('insidental')"><span class="nav-icon">🚨</span>Insidental</div>
+    <div class="nav-item" onclick="go('rujukan')"><span class="nav-icon">🏥</span>Rujukan</div>
+    <div class="nav-item" onclick="go('stokobat')"><span class="nav-icon">💊</span>Stok Obat<span class="nav-badge am">Baru</span></div>
+    <div class="nav-lbl">Laporan</div>
+    <div class="nav-item" onclick="go('rekap')"><span class="nav-icon">📅</span>Rekap Bulanan</div>
+    <div class="nav-item" onclick="go('lapkasi')"><span class="nav-icon">👔</span>Laporan Kasi</div>
+    <div class="nav-lbl">Sistem</div>
+    <div class="nav-item" onclick="go('admin')"><span class="nav-icon">🔧</span>Panel Admin<span class="nav-badge co">Admin</span></div>
+    <div class="nav-item" onclick="go('setelan')"><span class="nav-icon">⚙️</span>Setelan</div>
+    <div class="nav-item" onclick="go('vital')"><span class="nav-icon">📌</span>Referensi Vital</div>
+    <div class="nav-item" onclick="go('faq')"><span class="nav-icon">❓</span>FAQ</div>
+  </div>
+  <div class="sb-foot">UPT Rehabilitasi Sosial Bina Daksa<br><span class="ver">v2026.2</span></div>
+</nav>
+
+<!-- MAIN -->
+<main class="main" id="main">
+
+<!-- BERANDA -->
+<div class="section active" id="s-beranda">
+  <div class="hero">
+    <div class="hero-pill">📘 Panduan Pengguna Resmi</div>
+    <h1>Buku Panduan<em>Sistem Monitoring Kesehatan</em></h1>
+    <p class="hero-desc">Panduan lengkap penggunaan SIMKEDA untuk petugas kesehatan, dokter, kepala seksi, dan administrator UPT Rehabilitasi Sosial Bina Daksa Pasuruan.</p>
+    <div class="hero-chips">
+      <div class="chip"><span class="chip-num">11</span> Menu Tersedia</div>
+      <div class="chip"><span class="chip-num">4</span> Peran Pengguna</div>
+      <div class="chip"><span class="chip-num">75</span> Maks. PM/Import</div>
+    </div>
+  </div>
+  <div class="pg">
+    <p style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink4);margin-bottom:14px;">⚡ Akses Cepat</p>
+    <div class="qgrid">
+      <div class="qcard" onclick="go('datapm')"><div class="qi">👥</div><div class="ql">Data PM</div><div class="qr">Petugas / Admin</div></div>
+      <div class="qcard" onclick="go('antrian')"><div class="qi">🔢</div><div class="ql">Antrian</div><div class="qr">Petugas</div></div>
+      <div class="qcard" onclick="go('pengukuran')"><div class="qi">📋</div><div class="ql">Pengukuran Awal</div><div class="qr">Petugas</div></div>
+      <div class="qcard" onclick="go('dokter')"><div class="qi">🩺</div><div class="ql">Periksa Dokter</div><div class="qr">Dokter</div></div>
+      <div class="qcard" onclick="go('insidental')"><div class="qi">🚨</div><div class="ql">Insidental</div><div class="qr">Petugas</div></div>
+      <div class="qcard" onclick="go('stokobat')"><div class="qi">💊</div><div class="ql">Stok Obat</div><div class="qr">Semua (Input: Petugas)</div></div>
+      <div class="qcard" onclick="go('lapkasi')"><div class="qi">👔</div><div class="ql">Laporan Kasi</div><div class="qr">Kepala Seksi</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔄 Alur Kerja Harian Tipikal</div>
+      <div class="flow">
+        <div class="fi"><div class="fl"><div class="fd" style="color:var(--teal)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">1 — Login & Pilih Peran</div><div class="fd2">Buka SIMKEDA → pilih peran → masukkan PIN.</div></div></div>
+        <div class="fi"><div class="fl"><div class="fd" style="color:var(--blue)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">2 — Daftarkan PM ke Antrian</div><div class="fd2">Menu Antrian → "+ Daftarkan PM" → cari PM → Daftarkan.</div></div></div>
+        <div class="fi"><div class="fl"><div class="fd" style="color:var(--indigo)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">3 — Pengukuran Awal (Petugas)</div><div class="fd2">Ukur suhu, BB, TB, SpO2 → input ke menu Pengukuran Awal.</div></div></div>
+        <div class="fi"><div class="fl"><div class="fd" style="color:var(--amber)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">4 — Pemeriksaan Dokter</div><div class="fd2">Dokter login → Periksa Dokter → input vital, diagnosis, resep → Simpan.</div></div></div>
+        <div class="fi"><div class="fl"><div class="fd" style="color:var(--coral)"></div></div><div class="fc"><div class="fn">5 — Selesai / Rujukan / Insidental</div><div class="fd2">Jika perlu rujukan → menu Rujukan. Darurat di luar jadwal → menu Insidental.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="section" id="s-login">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-b">🔐</div><div><div class="pg-title">Login & Pemilihan Peran</div><div class="pg-sub">SIMKEDA menggunakan sistem PIN per peran — setiap PIN membuka fitur tertentu.</div></div></div>
+    <div class="pgrid">
+      <div class="pcard"><div class="pe">📋</div><div class="pr">Petugas Kesehatan</div><div class="pc">2222</div><div class="pd">Antrian, Data PM, Pengukuran Awal, Insidental, Rujukan, <strong>Stok Obat (input/edit)</strong>, Rekap</div></div>
+      <div class="pcard"><div class="pe">🩺</div><div class="pr">Dokter</div><div class="pc">1111</div><div class="pd">Semua akses Petugas + Periksa Dokter & Asesmen Awal</div></div>
+      <div class="pcard"><div class="pe">👔</div><div class="pr">Kepala Seksi</div><div class="pc">1234</div><div class="pd">Semua akses Petugas + Laporan Kasi lengkap</div></div>
+      <div class="pcard"><div class="pe">🔧</div><div class="pr">Administrator</div><div class="pc">0000</div><div class="pd">Akses penuh — semua menu termasuk Panel Admin</div></div>
+    </div>
+    <div class="alert al-warn"><span class="ai">⚠️</span><span>PIN di atas adalah <strong>default</strong>. Admin wajib mengubah PIN melalui Panel Admin setelah instalasi pertama.</span></div>
+    <div class="card"><div class="card-title">📋 Tabel Hak Akses per Peran</div>
+      <div class="tw"><table class="t"><thead><tr><th>Menu</th><th>Petugas</th><th>Dokter</th><th>Kasi</th><th>Admin</th></tr></thead><tbody>
+        <tr><td>Dashboard</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Antrian</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Data PM</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Pengukuran Awal</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Periksa Dokter</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Asesmen Awal</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Insidental & Rujukan</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Stok Obat (lihat)</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Stok Obat (input/edit/hapus)</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>Rekap</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Laporan Kasi</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Panel Admin</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card"><div class="card-title">🔄 Ganti Peran dalam Satu Sesi</div><div class="card-body">Klik nama peran di kanan atas (<strong>Petugas Kesehatan ▾</strong>) → pilih peran baru → masukkan PIN. Peran berubah langsung tanpa muat ulang.</div></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="section" id="s-dashboard">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-t">📊</div><div><div class="pg-title">Dashboard</div><div class="pg-sub">Ringkasan kondisi layanan kesehatan hari ini secara real-time.</div></div></div>
+    <div class="kgrid" style="margin-bottom:16px;">
+      <div class="kv"><div class="kk">👥 Total PM Terdaftar</div><div class="kval">Jumlah PM di Data PM</div></div>
+      <div class="kv"><div class="kk">🔢 Antrian Hari Ini</div><div class="kval">PM yang mendaftar hari ini</div></div>
+      <div class="kv"><div class="kk">✅ Sudah Diperiksa</div><div class="kval">Status antrian: Selesai</div></div>
+      <div class="kv"><div class="kk">⚠️ Perlu Perhatian</div><div class="kval">PM dengan status kritis</div></div>
+      <div class="kv"><div class="kk">📆 Belum Periksa >3 Bln</div><div class="kval">PM >90 hari tidak periksa</div></div>
+      <div class="kv"><div class="kk">🔄 Sync Google Sheets</div><div class="kval">Klik ikon Sync di header</div></div>
+    </div>
+    <div class="alert al-info"><span class="ai">💡</span><span>Data dari <strong>penyimpanan lokal browser</strong>. Klik <strong>🔄 Sync</strong> untuk perbarui dari Google Sheets.</span></div>
+    <div class="card"><div class="card-title">⚠️ Widget PM Belum Periksa Lama</div><div class="card-body">Daftar PM yang belum periksa lebih dari 3 bulan tampil di bawah Dashboard untuk penjadwalan ulang.</div></div>
+  </div>
+</div>
+
+<!-- DATA PM -->
+<div class="section" id="s-datapm">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-g">👥</div><div><div class="pg-title">Data Penerima Manfaat</div><div class="pg-sub">Input manual atau import massal dari Excel/CSV. Kelola profil lengkap seluruh PM.</div></div></div>
+    <div class="rtabs">
+      <button class="rtab active" onclick="tab(this,'tm',['tm','ti','td'])">✍️ Input Manual</button>
+      <button class="rtab" onclick="tab(this,'ti',['tm','ti','td'])">📥 Import Excel/CSV</button>
+      <button class="rtab" onclick="tab(this,'td',['tm','ti','td'])">📋 Lihat Daftar PM</button>
+    </div>
+    <div id="tm">
+      <div class="card"><div class="card-title">📋 Field Formulir Data PM</div>
+        <div class="tw"><table class="t"><thead><tr><th>Field</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+          <tr><td>Nomor Induk PM</td><td><span class="b b-r">Wajib</span></td><td>Contoh: BDBP-2025-001</td></tr>
+          <tr><td>Nama Lengkap</td><td><span class="b b-r">Wajib</span></td><td>Sesuai KTP</td></tr>
+          <tr><td>Jenis Disabilitas</td><td><span class="b b-r">Wajib</span></td><td>Daksa Atas/Bawah/Campuran, Post Stroke, dll.</td></tr>
+          <tr><td>No. BPJS</td><td><span class="b b-o">Opsional</span></td><td>Nomor kartu BPJS</td></tr>
+          <tr><td>Tanggal Lahir</td><td><span class="b b-o">Opsional</span></td><td>Untuk hitung usia otomatis</td></tr>
+          <tr><td>Asrama</td><td><span class="b b-o">Opsional</span></td><td>ASTRI 1/2, ASTRA 1–4</td></tr>
+          <tr><td>Alergi / Kontraindikasi</td><td><span class="b b-o">Opsional</span></td><td>Catatan alergi obat/makanan</td></tr>
+          <tr><td>Kondisi Kronis</td><td><span class="b b-o">Opsional</span></td><td>DM, Hipertensi, dll.</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Buka menu Data PM → tab "✍️ Input Manual"</div><div class="sd">Formulir tampil di layar.</div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">Isi Nomor Induk PM dan Nama Lengkap (wajib)</div><div class="sd">Nomor Induk harus unik.</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Lengkapi data tambahan</div><div class="sd">Jenis Disabilitas, Asrama, data medis awal.</div></div></div>
+        <div class="step"><div class="sn">4</div><div><div class="st">Klik "💾 Simpan PM"</div><div class="sd">PM langsung tampil di Daftar.</div></div></div>
+      </div>
+    </div>
+    <div id="ti" style="display:none">
+      <div class="alert al-ok"><span class="ai">📥</span><span>Fitur Import memungkinkan input hingga <strong>75 PM sekaligus</strong> dari Excel atau CSV.</span></div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Unduh Template</div><div class="sd">Klik "📥 Download Template Excel". <strong>Jangan ubah nama kolom header.</strong></div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">Isi Data di Excel</div><div class="sd">Kolom wajib: <code>NomorInduk</code> & <code>NamaLengkap</code>. Format tanggal: <code>1990-01-15</code>.</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Upload File</div><div class="sd">Klik atau seret file ke area upload. Format: .xlsx, .xls, .csv, .txt.</div></div></div>
+        <div class="step"><div class="sn">4</div><div><div class="st">Verifikasi Preview & Konfirmasi</div><div class="sd">Periksa data → klik "📥 Import Semua Data".</div></div></div>
+      </div>
+      <div class="alert al-warn"><span class="ai">⚠️</span><span>Import <strong>menimpa data PM yang sudah ada</strong> jika Nomor Induk sama. Pastikan data benar sebelum import.</span></div>
+    </div>
+    <div id="td" style="display:none">
+      <div class="card"><div class="card-title">🔍 Mencari PM</div><div class="card-body">Cari berdasarkan Nama atau Nomor Induk. Kolom daftar: No. Induk, Nama, Disabilitas, Kamar, Periksa Terakhir, Status, Aksi.</div></div>
+      <div class="card"><div class="card-title">⚙️ Tombol Aksi</div><div class="card-body"><strong>Edit profil</strong> — perbarui data PM kapan saja.<br><strong>Riwayat pemeriksaan</strong> — semua rekam medis PM.<br><strong>Cetak Data PM</strong> — cetak rekap profil.<br><strong>Hapus PM</strong> — hanya oleh Admin.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ANTRIAN -->
+<div class="section" id="s-antrian">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-a">🔢</div><div><div class="pg-title">Pengelolaan Antrian</div><div class="pg-sub">Daftarkan PM ke antrian pemeriksaan harian. Antrian reset otomatis setiap hari.</div></div></div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div><div class="st">Buka Menu "🔢 Antrian"</div><div class="sd">Pastikan tanggal perangkat sudah benar.</div></div></div>
+      <div class="step"><div class="sn">2</div><div><div class="st">Klik "+ Daftarkan PM"</div><div class="sd">Dialog pencarian PM terbuka.</div></div></div>
+      <div class="step"><div class="sn">3</div><div><div class="st">Cari & Pilih PM</div><div class="sd">Ketik nama atau nomor induk. PM harus sudah terdaftar di Data PM.</div></div></div>
+      <div class="step"><div class="sn">4</div><div><div class="st">Klik "Daftarkan"</div><div class="sd">Nomor antrian otomatis. Status awal: ⏳ Menunggu.</div></div></div>
+      <div class="step"><div class="sn">5</div><div><div class="st">Panggil → "Mulai Periksa"</div><div class="sd">Status berubah ke 🩺 Sedang Diperiksa.</div></div></div>
+      <div class="step"><div class="sn">6</div><div><div class="st">Selesai → "Selesai"</div><div class="sd">Status berubah ke ✅ Selesai.</div></div></div>
+    </div>
+    <div class="card"><div class="card-title">📊 Status Antrian</div>
+      <div class="sgrid">
+        <div class="sp sa">⏳ Menunggu — PM menunggu dipanggil</div>
+        <div class="sp sb2">🩺 Sedang Diperiksa — dalam pemeriksaan</div>
+        <div class="sp sg">✅ Selesai — Pemeriksaan tuntas</div>
+      </div>
+    </div>
+    <div class="alert al-warn"><span class="ai">⚠️</span><span>PM yang sudah terdaftar antrian <strong>tidak bisa didaftarkan ulang</strong> pada hari yang sama.</span></div>
+  </div>
+</div>
+
+<!-- PENGUKURAN -->
+<div class="section" id="s-pengukuran">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-t">📋</div><div><div class="pg-title">Pengukuran Awal</div><div class="pg-sub">Diisi petugas sebelum PM masuk ke dokter. Mencatat tanda vital dasar dan keluhan.</div></div></div>
+    <div class="alert al-ok"><span class="ai">⚡</span><span>Gunakan <strong>"⚡ Pilih dari Antrian"</strong> untuk memilih PM yang sedang antri — lebih cepat dari memilih manual.</span></div>
+    <div class="card"><div class="card-title">⚖️ Field Pengukuran Vital</div>
+      <div class="tw"><table class="t"><thead><tr><th>Field</th><th>Satuan</th><th>Nilai Normal</th></tr></thead><tbody>
+        <tr><td>Suhu Tubuh</td><td>°C</td><td>36–37,5°C</td></tr>
+        <tr><td>Berat Badan</td><td>kg</td><td>—</td></tr>
+        <tr><td>Tinggi Badan</td><td>cm</td><td>IMT dihitung otomatis</td></tr>
+        <tr><td>SpO2</td><td>%</td><td>≥ 95%</td></tr>
+        <tr><td>Keluhan / Catatan</td><td>—</td><td>Keluhan PM saat ini</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card"><div class="card-title">📸 Dokumentasi Foto Mingguan</div><div class="card-body">Upload foto ke Google Drive → paste Link Foto 1 & 2 di form Pengukuran Awal. Foto tampil di Rekap & Laporan Kasi.</div></div>
+    <div class="alert al-danger"><span class="ai">🚨</span><span><strong>Nilai Kritis — Segera Laporkan ke Dokter:</strong><br>Suhu &gt; 39°C &nbsp;|&nbsp; SpO2 &lt; 90% &nbsp;|&nbsp; TD ≥ 180/110 mmHg</span></div>
+  </div>
+</div>
+
+<!-- DOKTER -->
+<div class="section" id="s-dokter">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-b">🩺</div><div><div class="pg-title">Pemeriksaan Dokter</div><div class="pg-sub">Hanya Dokter atau Admin. Input diagnosis, resep, dan tanda tangan digital.</div></div></div>
+    <div class="twocol">
+      <div class="card"><div class="card-title" style="color:var(--teal)">📏 Vital Lanjutan (Dokter)</div>
+        <div class="tw"><table class="t"><tbody>
+          <tr><td>Tekanan Darah</td><td>mmHg</td></tr><tr><td>Nadi</td><td>/menit</td></tr><tr><td>Pernapasan</td><td>/menit</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card"><div class="card-title" style="color:var(--blue)">📝 Hasil Pemeriksaan</div>
+        <div class="tw"><table class="t"><tbody>
+          <tr><td>Keluhan Subyektif</td><td>Anamnesis</td></tr>
+          <tr><td>Pemeriksaan Fisik</td><td>Temuan objektif</td></tr>
+          <tr><td>Diagnosis</td><td>Kode ICD-10</td></tr>
+          <tr><td>Tindakan / Terapi</td><td>—</td></tr>
+          <tr><td>Resep / Obat</td><td>Nama, dosis, jumlah</td></tr>
+          <tr><td>Rencana Tindak Lanjut</td><td>—</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">🎯 Status Kondisi PM</div>
+      <div class="sgrid">
+        <div class="sp sg">✅ Baik — Kondisi normal</div>
+        <div class="sp sa">🟡 Cukup Baik — Perlu pantauan</div>
+        <div class="sp sa">⚠️ Perlu Perhatian — Tampil di dashboard</div>
+        <div class="sp sc">🔴 Rujuk RS — Proses SOP Rujukan</div>
+      </div>
+    </div>
+    <div class="card"><div class="card-title">✍️ Tanda Tangan Digital</div><div class="card-body">Gambar TTD langsung di kanvas → <strong>"💾 Simpan Default"</strong> agar tersimpan otomatis di sesi berikutnya. Klik <strong>"🗑️ Hapus TTD"</strong> untuk menggambar ulang.</div></div>
+    <div class="alert al-info"><span class="ai">💡</span><span>Setelah <strong>"💾 Simpan Pemeriksaan"</strong>, status antrian PM otomatis menjadi <strong>Selesai</strong>. Gunakan <strong>"🖨️ Cetak Kartu"</strong> untuk cetak kartu pemeriksaan.</span></div>
+  </div>
+</div>
+
+<!-- ASESMEN -->
+<div class="section" id="s-asesmen">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-i">📝</div><div><div class="pg-title">Asesmen Awal PM Baru</div><div class="pg-sub">Diisi 1× oleh Dokter saat PM pertama masuk UPT. Mencatat kondisi fisik, fungsional, dan rekomendasi.</div></div></div>
+    <div class="alert al-warn"><span class="ai">⚠️</span><span>Asesmen Awal hanya dilakukan <strong>satu kali</strong>. Jika diisi ulang, sistem akan <strong>menimpa</strong> data sebelumnya.</span></div>
+    <div class="acc open"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>👤 A. Identitas Pasien</span><span class="acc-arr">▼</span></div><div class="acc-b">Nama Lengkap, NIK, Jenis Kelamin, Tempat & Tanggal Lahir, Alamat Domisili.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>🦽 B. Riwayat Disabilitas</span><span class="acc-arr">▼</span></div><div class="acc-b"><strong>Anamnesa</strong> riwayat disabilitas PM. <strong>Waktu:</strong> Sejak lahir/Anak/Dewasa/Lansia. <strong>Penyebab:</strong> Kelainan bawaan, cedera, stroke, amputasi, polio, dll. <strong>Diagnosis Utama & Penyerta</strong> (ICD-10). Riwayat fisioterapi & penggunaan alat bantu.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>🔬 C. Pemeriksaan Medis & Fungsional</span><span class="acc-arr">▼</span></div><div class="acc-b"><strong>Muskuloskeletal:</strong> kekuatan otot (MMT 0–5), tonus otot, refleks, ROM sendi, koordinasi.<br><strong>ADL (skala FIM):</strong> Mandiri / Butuh Bantuan / Ketergantungan Total.<br><strong>Kondisi lain:</strong> decubitus, inkontinensia, nyeri kronik (VAS 0–10), kontraktur, atrofi.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>🦯 D. Alat Bantu & Intervensi</span><span class="acc-arr">▼</span></div><div class="acc-b">Centang alat yang dimiliki & direkomendasikan: kursi roda, alat bantu jalan, prostetik/ortotik, matras antidecubitus, penyesuaian lingkungan.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>📋 E. Penilaian & Rekomendasi</span><span class="acc-arr">▼</span></div><div class="acc-b"><strong>Derajat Disabilitas:</strong> Ringan/Sedang/Berat/Sangat Berat.<br><strong>Potensi Rehabilitasi:</strong> Baik/Sedang/Terbatas/Tidak Reversibel.<br><strong>Rekomendasi:</strong> Fisioterapi, Rujukan Rehsos, pengadaan alat bantu, pelatihan keterampilan, pendampingan sosial.</div></div>
+  </div>
+</div>
+
+<!-- INSIDENTAL -->
+<div class="section" id="s-insidental">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-c">🚨</div><div><div class="pg-title">Laporan Keluhan Insidental</div><div class="pg-sub">Pencatatan keluhan PM di luar jadwal pemeriksaan rutin.</div></div></div>
+    <div class="alert al-danger"><span class="ai">🚨</span><span><strong>PRIORITAS:</strong> Tangani PM dulu! Pencatatan SIMKEDA dilakukan <strong>setelah kondisi PM stabil</strong> — maks. 1×24 jam setelah kejadian.</span></div>
+    <div class="card"><div class="card-title">📋 Form Keluhan Insidental</div>
+      <div class="tw"><table class="t"><thead><tr><th>Field</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>Penerima Manfaat</td><td><span class="b b-r">Wajib</span></td><td>Pilih dari dropdown</td></tr>
+        <tr><td>Tanggal & Waktu Kejadian</td><td><span class="b b-r">Wajib</span></td><td>Tanggal dan jam insidental</td></tr>
+        <tr><td>Keluhan / Gejala</td><td><span class="b b-r">Wajib</span></td><td>Deskripsi keluhan PM</td></tr>
+        <tr><td>Tanda Vital</td><td><span class="b b-o">Opsional</span></td><td>Suhu, TD, SpO2, Nadi</td></tr>
+        <tr><td>Tindakan Awal</td><td><span class="b b-o">Opsional</span></td><td>P3K yang diberikan</td></tr>
+        <tr><td>Status & Perlu Rujukan?</td><td><span class="b b-r">Wajib</span></td><td>Ditangani / Perlu Dokter / Darurat</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card"><div class="card-title">🔴 Status Penanganan</div>
+      <div class="sgrid">
+        <div class="sp sg">✅ Ditangani / Membaik</div>
+        <div class="sp sa">⚠️ Perlu Diperiksa Dokter</div>
+        <div class="sp sc">🔴 Darurat / Butuh Rujukan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RUJUKAN -->
+<div class="section" id="s-rujukan">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-b">🏥</div><div><div class="pg-title">Pengelolaan Rujukan</div><div class="pg-sub">Mencatat dan memantau proses rujukan PM ke fasilitas kesehatan lain.</div></div></div>
+    <div class="alert al-info"><span class="ai">💡</span><span>Surat rujukan fisik hanya bisa dibuat & ditandatangani <strong>Dokter</strong>. Input data di SIMKEDA bisa Petugas atau Dokter.</span></div>
+    <div class="card"><div class="card-title">🏷️ Jenis Rujukan</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+        <span class="tag">Dokter Spesialis</span><span class="tag">Laboratorium</span><span class="tag">Radiologi</span><span class="tag">Rawat Inap</span><span class="tag">Fisioterapi</span><span class="tag">Gigi & Mulut</span><span class="tag">Gawat Darurat</span><span class="tag">Lainnya</span>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div><div class="st">Buka Menu Rujukan → Form Input Data Rujukan</div><div class="sd">Pilih PM dan isi tanggal rujukan.</div></div></div>
+      <div class="step"><div class="sn">2</div><div><div class="st">Isi Detail Rujukan</div><div class="sd">Jenis rujukan, tujuan faskes, diagnosis/indikasi, asal rujukan.</div></div></div>
+      <div class="step"><div class="sn">3</div><div><div class="st">Upload Bukti Foto (Opsional)</div><div class="sd">Upload ke Google Drive → paste maks. 3 link foto.</div></div></div>
+      <div class="step"><div class="sn">4</div><div><div class="st">Perbarui Hasil Setelah PM Kembali</div><div class="sd">Isi kolom <strong>"Hasil / Laporan Kegiatan Rujukan"</strong> pada data rujukan.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REKAP -->
+<div class="section" id="s-rekap">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-g">📅</div><div><div class="pg-title">Rekap Pemeriksaan Bulanan</div><div class="pg-sub">Rekapitulasi data pemeriksaan per bulan dan asrama, lengkap dengan cetak kartu bulanan.</div></div></div>
+    <div class="flow">
+      <div class="fi"><div class="fl"><div class="fd" style="color:var(--teal)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">Filter Periode & Asrama</div><div class="fd2">Pilih bulan, tahun, asrama. Data rekap otomatis menyesuaikan.</div></div></div>
+      <div class="fi"><div class="fl"><div class="fd" style="color:var(--blue)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">Cetak Kartu Bulanan</div><div class="fd2">"🖨️ Cetak Semua Kartu Bulanan" → cetak kartu seluruh PM periode terpilih.</div></div></div>
+      <div class="fi"><div class="fl"><div class="fd" style="color:var(--indigo)"></div><div class="fc-line"></div></div><div class="fc"><div class="fn">Dokumentasi Foto</div><div class="fd2">Foto dari link Pengukuran Awal tampil terorganisir per minggu.</div></div></div>
+      <div class="fi"><div class="fl"><div class="fd" style="color:var(--amber)"></div></div><div class="fc"><div class="fn">Laporan Insidental & Rujukan</div><div class="fd2">Rekap insidental dan rujukan bulan berjalan tersedia di bawah tabel.</div></div></div>
+    </div>
+    <div class="alert al-info"><span class="ai">📅</span><span>Laporan bulanan wajib diserahkan ke Kepala UPT <strong>maksimal tanggal 5 bulan berikutnya</strong>.</span></div>
+  </div>
+</div>
+
+<!-- LAP KASI -->
+<div class="section" id="s-lapkasi">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-a">👔</div><div><div class="pg-title">Laporan Kepala Seksi</div><div class="pg-sub">Dashboard analitik khusus Kasi — penyakit terbanyak, statistik asrama, PM kritis, riwayat lengkap.</div></div></div>
+    <div class="kgrid" style="margin-bottom:16px;">
+      <div class="kv"><div class="kk">🏥 5 Penyakit Terbanyak</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Diagnosis terbanyak + persentase</div></div>
+      <div class="kv"><div class="kk">🏠 Statistik per Asrama</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Jumlah pemeriksaan per asrama</div></div>
+      <div class="kv"><div class="kk">⚠️ PM Perlu Perhatian</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Daftar PM dengan status kritis</div></div>
+      <div class="kv"><div class="kk">📂 Riwayat Pemeriksaan</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Filter bulan/tahun + aksi edit/hapus</div></div>
+      <div class="kv"><div class="kk">🚨 Laporan Insidental</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Rekap insidental dengan foto</div></div>
+      <div class="kv"><div class="kk">🏥 Laporan Rujukan Lengkap</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Termasuk bukti foto terlampir</div></div>
+    </div>
+    <div class="card"><div class="card-title">🖨️ Opsi Cetak</div><div class="card-body"><strong>🖨️ PDF Ringkasan</strong> — cetak ringkasan eksekutif satu halaman.<br><strong>🖨️ Print Semua</strong> — cetak laporan lengkap: riwayat, insidental, dan rujukan.</div></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="section" id="s-admin">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-c">🔧</div><div><div class="pg-title">Panel Administrator</div><div class="pg-sub">Akses penuh sistem — PIN, data, dan sinkronisasi. Hanya untuk Admin.</div></div></div>
+    <div class="alert al-danger"><span class="ai">🔒</span><span>Semua tindakan di Panel Admin bersifat <strong>permanen</strong>. Penghapusan data tidak dapat dibatalkan. Selalu backup dulu.</span></div>
+    <div class="acc open"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>🔐 Pengaturan PIN per Role</span><span class="acc-arr">▼</span></div><div class="acc-b">Ubah PIN Admin, Dokter, Petugas, Kasi → klik <strong>"💾 Simpan Semua PIN"</strong>. PIN baru langsung berlaku.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>☁️ Sinkronisasi dari Google Sheets</span><span class="acc-arr">▼</span></div><div class="acc-b">Klik <strong>"☁️ Sinkronisasi dari Sheets"</strong> untuk ambil data terbaru. Butuh koneksi internet & URL Apps Script yang sudah dikonfigurasi. Lakukan minimal 1× sebulan.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>📤 Ekspor & 📥 Impor JSON</span><span class="acc-arr">▼</span></div><div class="acc-b"><strong>Ekspor JSON:</strong> unduh seluruh data sebagai file <code>.json</code> — lakukan minimal 1× seminggu.<br><br><strong>Impor JSON:</strong> pulihkan dari file backup — gunakan hanya jika data hilang atau pindah perangkat.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>📂 Kelola Riwayat Pemeriksaan</span><span class="acc-arr">▼</span></div><div class="acc-b">Hapus data pemeriksaan yang salah. <strong>Tidak dapat dibatalkan.</strong> Perlu persetujuan Kepala UPT.</div></div>
+    <div class="acc"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>🗑️ Reset Data Lokal</span><span class="acc-arr">▼</span></div><div class="acc-b">Hapus semua data di browser ini. <strong>Data di Google Sheets tetap aman</strong> dan bisa dipulihkan via Sinkronisasi.</div></div>
+  </div>
+</div>
+
+<!-- SETELAN -->
+<div class="section" id="s-setelan">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-t">⚙️</div><div><div class="pg-title">Setelan Sistem</div><div class="pg-sub">Profil pengguna, URL Google Sheets, dan manajemen data lokal.</div></div></div>
+    <div class="card"><div class="card-title">👤 Profil Pengguna</div><div class="card-body">
+      <strong>Nama Dokter Default</strong> — otomatis terisi di form Periksa Dokter setiap sesi.<br>
+      <strong>Nama Petugas Kesehatan</strong> — otomatis di form Pengukuran Awal.<br>
+      <strong>Nama Kepala Seksi</strong> — tampil di laporan cetak.<br><br>
+      Klik <strong>"💾 Simpan Profil & PIN"</strong>.
+    </div></div>
+    <div class="card"><div class="card-title">🔗 Setup Sinkronisasi Google Sheets</div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Buat Google Spreadsheet baru</div><div class="sd">Beri nama <strong>"SIMKEDA Bina Daksa"</strong>.</div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">Extensions → Apps Script</div><div class="sd">Paste kode dari file <code>google-apps-script.js</code> → jalankan <code>inisialisasiSheets()</code> sekali.</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Deploy sebagai Web App</div><div class="sd">Deploy → New Deployment → Web App → akses: <strong>Anyone</strong> → salin URL.</div></div></div>
+        <div class="step"><div class="sn">4</div><div><div class="st">Tempel URL di Setelan SIMKEDA</div><div class="sd">Paste di kolom "URL Google Apps Script" → klik "💾 Simpan URL Sinkronisasi".</div></div></div>
+      </div>
+      <div class="alert al-info" style="margin-top:12px;"><span class="ai">⚡</span><span>Setiap perubahan kode Apps Script perlu <strong>Deploy ulang (New Version)</strong>. URL tidak berubah.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VITAL -->
+<div class="section" id="s-vital">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-g">📌</div><div><div class="pg-title">Referensi Nilai Tanda Vital</div><div class="pg-sub">Acuan nilai normal dan kritis untuk pengukuran awal dan pemeriksaan dokter.</div></div></div>
+    <div class="vgrid">
+      <div class="vcard"><div class="vlbl">Suhu Normal</div><div class="vval vn">36–37,5°C</div><div class="vnote">Normal</div></div>
+      <div class="vcard"><div class="vlbl">Suhu Tinggi</div><div class="vval vw">&gt; 38°C</div><div class="vnote">Demam</div></div>
+      <div class="vcard"><div class="vlbl">Suhu Kritis</div><div class="vval vd">&gt; 39°C</div><div class="vnote">⚠️ Lapor dokter</div></div>
+      <div class="vcard"><div class="vlbl">SpO2 Normal</div><div class="vval vn">≥ 95%</div><div class="vnote">Baik</div></div>
+      <div class="vcard"><div class="vlbl">SpO2 Rendah</div><div class="vval vw">90–94%</div><div class="vnote">Waspada</div></div>
+      <div class="vcard"><div class="vlbl">SpO2 Kritis</div><div class="vval vd">&lt; 90%</div><div class="vnote">⚠️ Darurat</div></div>
+      <div class="vcard"><div class="vlbl">TD Normal</div><div class="vval vn">&lt; 120/80</div><div class="vnote">mmHg</div></div>
+      <div class="vcard"><div class="vlbl">TD Tinggi</div><div class="vval vw">140–179 / 90–109</div><div class="vnote">Hipertensi Gr.1–2</div></div>
+      <div class="vcard"><div class="vlbl">TD Kritis</div><div class="vval vd">≥ 180/110</div><div class="vnote">⚠️ Lapor dokter</div></div>
+      <div class="vcard"><div class="vlbl">Nadi Normal</div><div class="vval vn">60–100</div><div class="vnote">kali/menit</div></div>
+      <div class="vcard"><div class="vlbl">Pernapasan</div><div class="vval vn">12–20</div><div class="vnote">kali/menit</div></div>
+      <div class="vcard"><div class="vlbl">IMT Normal</div><div class="vval vn">18,5–24,9</div><div class="vnote">kg/m² (otomatis)</div></div>
+    </div>
+    <div class="alert al-danger"><span class="ai">🚨</span><span><strong>Kondisi Darurat — Hubungi Dokter & 119:</strong> SpO2 &lt; 90% | Suhu &gt; 39°C | TD ≥ 180/110 mmHg</span></div>
+    <div class="card"><div class="card-title">📏 Skala MMT (Manual Muscle Testing)</div>
+      <div class="tw"><table class="t"><thead><tr><th>Nilai</th><th>Deskripsi</th></tr></thead><tbody>
+        <tr><td><code>0</code></td><td>Tidak ada kontraksi</td></tr>
+        <tr><td><code>1</code></td><td>Kontraksi ada, tanpa gerakan sendi</td></tr>
+        <tr><td><code>2</code></td><td>Gerakan penuh tanpa gravitasi</td></tr>
+        <tr><td><code>3</code></td><td>Gerakan penuh melawan gravitasi</td></tr>
+        <tr><td><code>4</code></td><td>Melawan gravitasi + tahanan sebagian</td></tr>
+        <tr><td><code>5</code></td><td>Kekuatan normal penuh</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- STOK OBAT -->
+<div class="section" id="s-stokobat">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-g">💊</div><div><div class="pg-title">Stok Obat</div><div class="pg-sub">Manajemen persediaan obat — pantau stok, catat mutasi, dan kelola log pengeluaran obat secara terpusat.</div></div></div>
+
+    <div class="alert al-warn"><span class="ai">🔒</span><span><strong>Hak Akses Input:</strong> Hanya <strong>Petugas Kesehatan</strong> dan <strong>Administrator</strong> yang dapat menambah, mengedit, dan menghapus data stok obat. Dokter dan Kepala Seksi hanya dapat melihat (read-only).</span></div>
+
+    <div class="card"><div class="card-title">📊 Statistik Ringkasan Stok</div>
+      <div class="kgrid" style="margin-bottom:0;">
+        <div class="kv"><div class="kk">📦 Total Jenis Obat</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Jumlah item obat yang terdaftar</div></div>
+        <div class="kv"><div class="kk">⚠️ Hampir Habis</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Stok ≤ batas minimum yang ditentukan</div></div>
+        <div class="kv"><div class="kk">🚫 Stok Habis</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Stok = 0 (perlu segera restock)</div></div>
+        <div class="kv"><div class="kk">📤 Keluar Bulan Ini</div><div class="kval" style="font-size:12px;font-weight:500;color:var(--ink3)">Total obat yang dikeluarkan bulan ini</div></div>
+      </div>
+    </div>
+
+    <div class="rtabs">
+      <button class="rtab active" onclick="tab(this,'so-daftar',['so-daftar','so-tambah','so-mutasi','so-rekap','so-log'])">📋 Daftar Stok</button>
+      <button class="rtab" onclick="tab(this,'so-tambah',['so-daftar','so-tambah','so-mutasi','so-rekap','so-log'])">➕ Tambah Obat</button>
+      <button class="rtab" onclick="tab(this,'so-mutasi',['so-daftar','so-tambah','so-mutasi','so-rekap','so-log'])">🔄 Mutasi Stok</button>
+      <button class="rtab" onclick="tab(this,'so-rekap',['so-daftar','so-tambah','so-mutasi','so-rekap','so-log'])">📅 Rekap Obat</button>
+      <button class="rtab" onclick="tab(this,'so-log',['so-daftar','so-tambah','so-mutasi','so-rekap','so-log'])">📜 Log Mutasi</button>
+    </div>
+
+    <!-- DAFTAR STOK -->
+    <div id="so-daftar">
+      <div class="card"><div class="card-title">🔍 Daftar & Pencarian Obat</div>
+        <div class="card-body">Tabel daftar seluruh obat yang terdaftar beserta jumlah stok saat ini. Gunakan kolom pencarian untuk menemukan obat berdasarkan nama.</div>
+      </div>
+      <div class="card"><div class="card-title">📋 Kolom Tabel Stok Obat</div>
+        <div class="tw"><table class="t"><thead><tr><th>Kolom</th><th>Keterangan</th></tr></thead><tbody>
+          <tr><td>Nama Obat</td><td>Nama lengkap obat, contoh: <code>Paracetamol 500mg</code></td></tr>
+          <tr><td>Satuan</td><td>Tablet / Kapsul / Ampul / Botol / dll.</td></tr>
+          <tr><td>Stok</td><td>Jumlah stok saat ini — berwarna merah jika habis/hampir habis</td></tr>
+          <tr><td>Minimum</td><td>Batas stok minimum — pemicu peringatan <em>hampir habis</em></td></tr>
+          <tr><td>Kadaluarsa</td><td>Tanggal kedaluwarsa obat (jika diisi)</td></tr>
+          <tr><td>Keterangan</td><td>Kategori obat: Analgesik, Antibiotik, dll.</td></tr>
+          <tr><td>Aksi</td><td>✏️ Edit (Petugas/Admin) &nbsp;|&nbsp; 🗑️ Hapus (Petugas/Admin)</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="alert al-info"><span class="ai">💡</span><span>Obat dengan stok ≤ minimum akan muncul sebagai peringatan <strong>⚠️ Hampir Habis</strong> di dashboard dan kartu statistik Stok Obat.</span></div>
+    </div>
+
+    <!-- TAMBAH OBAT -->
+    <div id="so-tambah" style="display:none">
+      <div class="alert al-warn"><span class="ai">🔒</span><span>Menu ini hanya dapat diisi oleh <strong>Petugas Kesehatan</strong> atau <strong>Administrator</strong>.</span></div>
+      <div class="card"><div class="card-title">📝 Field Formulir Tambah Obat</div>
+        <div class="tw"><table class="t"><thead><tr><th>Field</th><th>Status</th><th>Keterangan</th></tr></thead><tbody>
+          <tr><td>Nama Obat</td><td><span class="b b-r">Wajib</span></td><td>Contoh: Paracetamol 500mg, Amoxicillin 500mg</td></tr>
+          <tr><td>Satuan</td><td><span class="b b-r">Wajib</span></td><td>tablet / kapsul / ampul / botol / sachet</td></tr>
+          <tr><td>Jumlah Stok Awal</td><td><span class="b b-r">Wajib</span></td><td>Angka jumlah stok saat ini</td></tr>
+          <tr><td>Stok Minimum</td><td><span class="b b-o">Opsional</span></td><td>Default 10 — jika stok ≤ nilai ini, muncul peringatan</td></tr>
+          <tr><td>Tanggal Kadaluarsa</td><td><span class="b b-o">Opsional</span></td><td>Format: pilih dari date picker</td></tr>
+          <tr><td>Keterangan / Kategori</td><td><span class="b b-o">Opsional</span></td><td>Analgesik, Antibiotik, Antihistamin, dll.</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Login sebagai Petugas Kesehatan (PIN: 2222) atau Admin</div><div class="sd">Pastikan role aktif adalah Petugas atau Admin.</div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">Buka menu Stok Obat → bagian "Tambah Obat Baru"</div><div class="sd">Formulir tambah obat tampil di bagian atas halaman stok.</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Isi Nama Obat, Satuan, dan Jumlah Stok (wajib)</div><div class="sd">Nama obat harus unik dan deskriptif agar mudah dicari saat pemberian obat.</div></div></div>
+        <div class="step"><div class="sn">4</div><div><div class="st">Isi Stok Minimum, Kadaluarsa, dan Keterangan (opsional)</div><div class="sd">Stok minimum direkomendasikan diisi agar peringatan hampir habis berfungsi.</div></div></div>
+        <div class="step"><div class="sn">5</div><div><div class="st">Klik "💊 Tambah Obat"</div><div class="sd">Obat langsung muncul di daftar dan tersinkron ke Google Sheets jika URL sudah dikonfigurasi.</div></div></div>
+      </div>
+    </div>
+
+    <!-- MUTASI STOK -->
+    <div id="so-mutasi" style="display:none">
+      <div class="alert al-warn"><span class="ai">🔒</span><span>Pencatatan mutasi stok (penerimaan, koreksi, pengeluaran) hanya dapat dilakukan oleh <strong>Petugas Kesehatan</strong> atau <strong>Administrator</strong>.</span></div>
+      <div class="card"><div class="card-title">🔄 Fungsi Mutasi Stok</div>
+        <div class="card-body">Mutasi digunakan untuk mencatat semua pergerakan stok <strong>di luar otomatis dari pemeriksaan/insidental</strong>, seperti penerimaan dari gudang, koreksi stok, atau pengeluaran lain-lain.</div>
+      </div>
+      <div class="card"><div class="card-title">📋 Jenis Mutasi</div>
+        <div class="tw"><table class="t"><thead><tr><th>Jenis</th><th>Fungsi</th><th>Efek Stok</th></tr></thead><tbody>
+          <tr><td>➕ Masuk</td><td>Penerimaan obat dari gudang / supplier</td><td>Stok <strong>bertambah</strong></td></tr>
+          <tr><td>➖ Keluar</td><td>Pengeluaran di luar pemeriksaan rutin</td><td>Stok <strong>berkurang</strong></td></tr>
+          <tr><td>🔧 Koreksi</td><td>Penyesuaian stok (stok fisik vs sistem)</td><td>Stok disesuaikan ke nilai baru</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="sn">1</div><div><div class="st">Pilih Obat dari dropdown</div><div class="sd">Daftar semua obat yang terdaftar muncul di selector.</div></div></div>
+        <div class="step"><div class="sn">2</div><div><div class="st">Pilih Jenis Mutasi (Masuk / Keluar / Koreksi)</div><div class="sd">Sesuaikan dengan jenis pergerakan stok yang terjadi.</div></div></div>
+        <div class="step"><div class="sn">3</div><div><div class="st">Isi Jumlah dan Keterangan</div><div class="sd">Keterangan wajib diisi — contoh: "Terima dari gudang farmasi", "Koreksi stok opname".</div></div></div>
+        <div class="step"><div class="sn">4</div><div><div class="st">Klik "🔄 Catat Mutasi"</div><div class="sd">Stok otomatis diperbarui dan tercatat di Log Mutasi.</div></div></div>
+      </div>
+      <div class="alert al-info"><span class="ai">⚡</span><span>Obat yang diresepkan di menu <strong>Periksa Dokter</strong> dan <strong>Insidental</strong> akan <strong>otomatis mengurangi stok</strong> — tidak perlu catat mutasi manual.</span></div>
+    </div>
+
+    <!-- REKAP OBAT -->
+    <div id="so-rekap" style="display:none">
+      <div class="card"><div class="card-title">📅 Rekap Pemakaian Obat Bulanan</div>
+        <div class="card-body">
+          Menampilkan rekapitulasi total pemakaian setiap obat dalam periode bulan dan tahun yang dipilih. Berguna untuk perencanaan pengadaan obat bulan berikutnya.
+        </div>
+      </div>
+      <div class="card"><div class="card-title">📋 Kolom Rekap Obat</div>
+        <div class="tw"><table class="t"><thead><tr><th>Kolom</th><th>Keterangan</th></tr></thead><tbody>
+          <tr><td>Nama Obat</td><td>Nama obat yang digunakan</td></tr>
+          <tr><td>Total Keluar</td><td>Jumlah total yang dikeluarkan dalam periode</td></tr>
+          <tr><td>Satuan</td><td>Satuan obat (tablet, kapsul, dll.)</td></tr>
+          <tr><td>Sumber</td><td>Pemeriksaan / Insidental / Mutasi Manual</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="alert al-info"><span class="ai">📅</span><span>Filter periode (bulan/tahun) otomatis terisi bulan berjalan. Ganti filter untuk melihat rekap bulan lainnya.</span></div>
+    </div>
+
+    <!-- LOG MUTASI -->
+    <div id="so-log" style="display:none">
+      <div class="card"><div class="card-title">📜 Log Mutasi Stok</div>
+        <div class="card-body">Riwayat lengkap seluruh pergerakan stok obat — dari pemeriksaan dokter, insidental, hingga mutasi manual oleh petugas. Tersimpan permanen dan tersinkron ke Google Sheets.</div>
+      </div>
+      <div class="card"><div class="card-title">📋 Kolom Log</div>
+        <div class="tw"><table class="t"><thead><tr><th>Kolom</th><th>Keterangan</th></tr></thead><tbody>
+          <tr><td>Tanggal</td><td>Waktu kejadian mutasi</td></tr>
+          <tr><td>Nama Obat</td><td>Obat yang mengalami perubahan stok</td></tr>
+          <tr><td>Jenis</td><td>Masuk / Keluar / Koreksi</td></tr>
+          <tr><td>Jumlah</td><td>Besaran perubahan stok</td></tr>
+          <tr><td>Sisa Stok</td><td>Stok tersisa setelah mutasi</td></tr>
+          <tr><td>Sumber</td><td>Pemeriksaan / Insidental / Manual</td></tr>
+          <tr><td>Keterangan</td><td>Catatan tambahan / nama PM / petugas</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="section" id="s-faq">
+  <div class="pg">
+    <div class="pg-hdr"><div class="pg-icon ic-i">❓</div><div><div class="pg-title">FAQ — Pertanyaan Umum</div><div class="pg-sub">Jawaban atas pertanyaan paling sering diajukan pengguna SIMKEDA.</div></div></div>
+    <div class="faqsearch"><span>🔍</span><input type="text" placeholder="Cari pertanyaan..." oninput="filterFaq(this.value)"></div>
+    <div id="faqlist">
+      <div class="acc" data-q="stok obat tidak bisa input tambah edit petugas akses"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Kenapa tidak bisa tambah/edit obat di Stok Obat?</span><span class="acc-arr">▼</span></div><div class="acc-b">Input stok obat hanya untuk <strong>Petugas Kesehatan</strong> dan <strong>Administrator</strong>. Pastikan role aktif adalah Petugas (PIN: 2222) atau Admin (PIN: 0000). Dokter dan Kepala Seksi hanya bisa melihat stok.</div></div>
+      <div class="acc" data-q="stok obat berkurang otomatis pemeriksaan insidental resep"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Apakah stok obat berkurang otomatis saat pemeriksaan?</span><span class="acc-arr">▼</span></div><div class="acc-b">Ya. Setiap obat yang diresepkan di menu <strong>Periksa Dokter</strong> atau dicatat di menu <strong>Insidental</strong> akan <strong>otomatis mengurangi stok</strong> dan tercatat di Log Mutasi. Tidak perlu catat ulang secara manual.</div></div>
+      <div class="acc" data-q="stok hampir habis peringatan minimum warning"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Bagaimana sistem memperingatkan stok hampir habis?</span><span class="acc-arr">▼</span></div><div class="acc-b">Sistem menampilkan peringatan ⚠️ jika stok sebuah obat ≤ nilai <strong>Stok Minimum</strong> yang diatur saat input obat. Peringatan tampil di kartu statistik Stok Obat dan widget Dashboard. Selalu isi nilai minimum saat menambah obat baru.</div></div>
+      <div class="acc" data-q="data hilang browser perangkat sync"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Data hilang setelah buka browser baru?</span><span class="acc-arr">▼</span></div><div class="acc-b">SIMKEDA menyimpan data di <strong>penyimpanan lokal browser</strong>. Buka di browser/perangkat berbeda = data tidak muncul. Solusi: aktifkan <strong>Sinkronisasi Google Sheets</strong> di Setelan.</div></div>
+      <div class="acc" data-q="periksa dokter tidak aktif bisa"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Menu "Periksa Dokter" tidak bisa diklik?</span><span class="acc-arr">▼</span></div><div class="acc-b">Hanya aktif untuk peran <strong>Dokter</strong> atau <strong>Admin</strong>. Klik nama peran di kanan atas → ganti ke Dokter → PIN 1111.</div></div>
+      <div class="acc" data-q="antrian pm tidak ditemukan"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ PM tidak ditemukan saat daftarkan ke antrian?</span><span class="acc-arr">▼</span></div><div class="acc-b">PM harus terdaftar di menu <strong>Data PM</strong> dulu (SOP-001). Input data PM baru bisa didaftarkan ke antrian.</div></div>
+      <div class="acc" data-q="backup seberapa sering export json"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Seberapa sering harus backup data?</span><span class="acc-arr">▼</span></div><div class="acc-b">Minimal <strong>1× seminggu</strong> via Ekspor JSON. Sinkronisasi Google Sheets minimal <strong>1× sebulan</strong>. Wajib sebelum import massal atau reset data.</div></div>
+      <div class="acc" data-q="import excel gagal template kolom format"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Import Excel gagal atau tidak terbaca?</span><span class="acc-arr">▼</span></div><div class="acc-b">(1) Gunakan template resmi — jangan ubah nama kolom. (2) <code>NomorInduk</code> & <code>NamaLengkap</code> harus terisi. (3) Format tanggal: <code>1990-01-15</code>. (4) File harus .xlsx, .xls, .csv, atau .txt.</div></div>
+      <div class="acc" data-q="asesmen awal ulang dua kali"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Bisa isi Asesmen Awal lebih dari sekali?</span><span class="acc-arr">▼</span></div><div class="acc-b">Dirancang 1× saat PM pertama masuk. Jika diisi ulang, sistem memperingatkan bahwa data <strong>akan ditimpa</strong>. Konfirmasi hanya jika memang perlu update.</div></div>
+      <div class="acc" data-q="pin lupa reset ubah ganti"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ PIN terlupakan — bagaimana reset?</span><span class="acc-arr">▼</span></div><div class="acc-b">Hubungi <strong>Administrator SIMKEDA</strong> UPT. Admin masuk PIN 0000 → Panel Admin → Pengaturan PIN per Role → ubah PIN → Simpan Semua PIN.</div></div>
+      <div class="acc" data-q="sync sinkronisasi tombol gagal tidak berfungsi"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Tombol Sync tidak berfungsi?</span><span class="acc-arr">▼</span></div><div class="acc-b">(1) URL Google Apps Script sudah diisi di Setelan? (2) Koneksi internet aktif? (3) Apps Script sudah Deploy sebagai Web App akses <strong>Anyone</strong>? (4) Baru ubah kode? → Deploy ulang (New Version).</div></div>
+      <div class="acc" data-q="cetak print kartu laporan pdf cara"><div class="acc-h" onclick="this.parentElement.classList.toggle('open')"><span>❓ Cara mencetak laporan?</span><span class="acc-arr">▼</span></div><div class="acc-b"><strong>Kartu PM:</strong> Periksa Dokter → "🖨️ Cetak Kartu"<br><strong>Kartu bulanan semua PM:</strong> Rekap → "🖨️ Cetak Semua"<br><strong>Laporan Kasi:</strong> Lap. Kasi → "🖨️ PDF Ringkasan" / "🖨️ Print Semua"<br><strong>Asesmen Awal:</strong> Daftar Asesmen → ikon Print pada baris PM.</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- BOTTOM NAV mobile -->
+<nav class="bnav" id="bnav">
+  <div class="bnav-inner">
+    <button class="bn-item active" onclick="go('beranda')" id="bn-beranda"><span class="bn-icon">🏠</span>Beranda</button>
+    <button class="bn-item" onclick="go('antrian')" id="bn-antrian"><span class="bn-icon">🔢</span>Antrian</button>
+    <button class="bn-item" onclick="go('pengukuran')" id="bn-pengukuran"><span class="bn-icon">📋</span>Periksa</button>
+    <button class="bn-item" onclick="go('vital')" id="bn-vital"><span class="bn-icon">📌</span>Vital</button>
+    <button class="bn-item" onclick="toggleSb()"><span class="bn-icon">☰</span>Menu</button>
+  </div>
+</nav>
+
+<script>
+const bnKeys = ['beranda','antrian','pengukuran','vital'];
+
+function go(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const sec = document.getElementById('s-' + id);
+  if (sec) sec.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', (n.getAttribute('onclick') || '').includes("'"+id+"'"));
+  });
+
+  bnKeys.forEach(k => {
+    const btn = document.getElementById('bn-' + k);
+    if (btn) btn.classList.toggle('active', k === id);
+  });
+
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (window.innerWidth <= 768) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+}
+
+function toggleSb() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function tab(btn, activeId, allIds) {
+  btn.closest('.pg').querySelectorAll('.rtab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  allIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = id === activeId ? '' : 'none';
+  });
+}
+
+function filterFaq(q) {
+  const ql = q.toLowerCase();
+  document.querySelectorAll('#faqlist .acc').forEach(item => {
+    const txt = ((item.textContent||'') + (item.dataset.q||'')).toLowerCase();
+    item.style.display = txt.includes(ql) ? '' : 'none';
+  });
+}
+
+/* =============================================
+   VISUALISASI TAMBAHAN — injected via JS
+   ============================================= */
+document.addEventListener('DOMContentLoaded', function() {
+
+  // ---- CSS ----
+  const style = document.createElement('style');
+  style.textContent = `
+    /* ALUR VISUAL */
+    .vis-flow{display:flex;align-items:center;gap:0;overflow-x:auto;padding:20px 4px 12px;margin-bottom:4px;}
+    .vis-flow::-webkit-scrollbar{height:4px;}
+    .vis-flow::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+    .vf-node{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:110px;flex-shrink:0;}
+    .vf-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid white;box-shadow:0 4px 16px rgba(0,0,0,.13);position:relative;flex-shrink:0;}
+    .vf-label{font-size:11px;font-weight:800;text-align:center;color:var(--ink2);line-height:1.35;max-width:100px;}
+    .vf-sub{font-size:10px;color:var(--ink4);font-weight:600;text-align:center;max-width:100px;}
+    .vf-arrow{font-size:22px;color:var(--border2);margin:0 -4px;margin-bottom:40px;flex-shrink:0;}
+    .vf-step{font-size:9px;font-weight:800;position:absolute;top:-8px;right:-4px;background:var(--blue);color:white;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white;}
+    /* BAR CHART */
+    .vis-bar-wrap{padding:8px 0;}
+    .vb-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+    .vb-label{font-size:11.5px;font-weight:700;color:var(--ink2);width:120px;flex-shrink:0;text-align:right;}
+    .vb-track{flex:1;height:22px;background:var(--off);border-radius:6px;overflow:hidden;border:1.5px solid var(--border);}
+    .vb-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:800;color:white;}
+    .vb-val{font-size:11px;font-weight:800;color:var(--ink3);width:36px;flex-shrink:0;}
+    /* ROLE MATRIX */
+    .vis-matrix{overflow-x:auto;margin-bottom:4px;}
+    .vm-table{border-collapse:collapse;width:100%;min-width:480px;}
+    .vm-table th{padding:10px 12px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-align:center;border:1.5px solid var(--border);}
+    .vm-table th:first-child{text-align:left;background:var(--off);}
+    .vm-table td{padding:9px 12px;font-size:12px;font-weight:600;border:1.5px solid var(--border);text-align:center;}
+    .vm-table td:first-child{text-align:left;font-weight:700;color:var(--ink2);background:var(--off);}
+    .vm-table tr:hover td{background:var(--teal-l);}
+    .vm-yes{color:#16a34a;font-size:16px;}
+    .vm-no{color:#dc2626;font-size:16px;opacity:.4;}
+    .vm-hp{background:linear-gradient(135deg,#e0f7f6,#deeeff);}
+    .vm-hd{background:linear-gradient(135deg,#deeeff,#eeeeff);}
+    .vm-hk{background:linear-gradient(135deg,#fff8e8,#fff0f0);}
+    .vm-ha{background:linear-gradient(135deg,#edfdf3,#e0f7f6);}
+    /* PULSE */
+    .pulse-row{display:flex;align-items:center;gap:12px;padding:11px 16px;background:var(--white);border:1.5px solid var(--border);border-radius:12px;margin-bottom:8px;box-shadow:var(--shadow);}
+    .pulse-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;animation:pdot 2s infinite;}
+    @keyframes pdot{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:.6;}}
+    .pdn{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);}
+    .pdw{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.2);}
+    .pdb{background:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.2);}
+    .pulse-label{font-size:13px;font-weight:800;color:var(--ink2);}
+    .pulse-desc{font-size:11.5px;color:var(--ink4);font-weight:500;margin-left:auto;text-align:right;}
+    /* STAT CARDS */
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+    .stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:18px 14px;text-align:center;box-shadow:var(--shadow);}
+    .stat-icon{font-size:28px;margin-bottom:8px;}
+    .stat-num{font-size:26px;font-weight:800;letter-spacing:-1px;font-family:'JetBrains Mono',monospace;}
+    .stat-lbl{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink4);margin-top:2px;}
+    /* TIMELINE */
+    .vis-tl{position:relative;padding-left:28px;margin:12px 0;}
+    .vis-tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--teal),var(--blue),var(--indigo));}
+    .vtl-item{position:relative;margin-bottom:14px;}
+    .vtl-dot{position:absolute;left:-24px;top:7px;width:14px;height:14px;border-radius:50%;border:2.5px solid white;box-shadow:0 0 0 2.5px currentColor;}
+    .vtl-body{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);}
+    .vtl-title{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:3px;}
+    .vtl-desc{font-size:12px;color:var(--ink3);line-height:1.5;}
+    .vtl-time{font-size:10px;font-weight:700;color:var(--ink4);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+    /* VITAL SCALE */
+    .vscale{display:flex;height:24px;border-radius:8px;overflow:hidden;border:1.5px solid var(--border);margin-bottom:4px;}
+    .vscale-seg{display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;color:white;text-align:center;line-height:1.2;}
+    .vis-note{font-size:11px;color:var(--ink4);font-weight:600;margin-top:6px;}
+    /* DONUT */
+    .vis-donut-wrap{display:flex;align-items:center;gap:20px;padding:12px 0;}
+    .vis-donut-legend{display:flex;flex-direction:column;gap:8px;}
+    .vdl-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink2);}
+    .vdl-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+    .vdl-pct{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);}
+    /* VIS CARD */
+    .vis-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow);}
+    .vis-card-title{font-size:14.5px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+    .vis-sub{font-size:11px;color:var(--ink4);font-weight:600;margin-top:8px;}
+    @media(max-width:768px){
+      .stat-grid{grid-template-columns:repeat(2,1fr);}
+      .vf-node{min-width:88px;}
+      .vf-circle{width:48px;height:48px;font-size:19px;}
+      .vb-label{width:88px;font-size:10.5px;}
+      .pulse-desc{display:none;}
+    }
+  `;
+  document.head.appendChild(style);
+
+  // ======= 1. BERANDA — Diagram Alur Visual =========
+  const berandaCard = document.querySelector('#s-beranda .card');
+  if (berandaCard) {
+    const flowDiv = document.createElement('div');
+    flowDiv.className = 'vis-flow';
+    const steps = [
+      {icon:'🔐', label:'Login & Pilih Peran', sub:'Masukkan PIN', color:'linear-gradient(135deg,#00b8a9,#1d7afc)', n:1},
+      {icon:'🔢', label:'Daftarkan PM ke Antrian', sub:'Cari & Daftarkan', color:'linear-gradient(135deg,#1d7afc,#5856eb)', n:2},
+      {icon:'📋', label:'Pengukuran Awal', sub:'Suhu, BB, SpO2', color:'linear-gradient(135deg,#5856eb,#f59e0b)', n:3},
+      {icon:'🩺', label:'Pemeriksaan Dokter', sub:'Diagnosis & Resep', color:'linear-gradient(135deg,#f59e0b,#ff6b6b)', n:4},
+      {icon:'✅', label:'Selesai / Rujukan', sub:'Jika perlu rujukan', color:'linear-gradient(135deg,#ff6b6b,#22c55e)', n:5},
+    ];
+    steps.forEach((s, i) => {
+      const node = document.createElement('div');
+      node.className = 'vf-node';
+      node.innerHTML = `
+        <div class="vf-circle" style="background:${s.color}">
+          <div class="vf-step">${s.n}</div>${s.icon}
+        </div>
+        <div class="vf-label">${s.label}</div>
+        <div class="vf-sub">${s.sub}</div>`;
+      flowDiv.appendChild(node);
+      if (i < steps.length - 1) {
+        const arr = document.createElement('div');
+        arr.className = 'vf-arrow';
+        arr.textContent = '›';
+        flowDiv.appendChild(arr);
+      }
+    });
+    berandaCard.insertBefore(flowDiv, berandaCard.querySelector('.flow'));
+  }
+
+  // ======= 2. LOGIN — Visual Matrix Hak Akses =========
+  const loginTableWrap = document.querySelector('#s-login .tw');
+  if (loginTableWrap) {
+    const rows = [
+      ['Dashboard','✓','✓','✓','✓'],
+      ['Antrian','✓','✓','✓','✓'],
+      ['Data PM','✓','✓','✓','✓'],
+      ['Pengukuran Awal','✓','✓','✓','✓'],
+      ['Periksa Dokter','✗','✓','✗','✓'],
+      ['Asesmen Awal','✗','✓','✗','✓'],
+      ['Insidental & Rujukan','✓','✓','✓','✓'],
+      ['Stok Obat (lihat)','✓','✓','✓','✓'],
+      ['Stok Obat (input/edit)','✓','✗','✗','✓'],
+      ['Rekap Bulanan','✓','✓','✓','✓'],
+      ['Laporan Kasi','✗','✗','✓','✓'],
+      ['Panel Admin','✗','✗','✗','✓'],
+    ];
+    const vm = document.createElement('div');
+    vm.className = 'vis-matrix';
+    vm.innerHTML = `<table class="vm-table">
+      <thead><tr>
+        <th style="min-width:160px;background:var(--off)">Menu / Fitur</th>
+        <th class="vm-hp">📋 Petugas</th>
+        <th class="vm-hd">🩺 Dokter</th>
+        <th class="vm-hk">👔 Kasi</th>
+        <th class="vm-ha">🔧 Admin</th>
+      </tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="${v==='✓'?'vm-yes':'vm-no'}">${v}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
+      <span style="font-size:11px;color:#16a34a;font-weight:700;">✓ Dapat Akses</span>
+      <span style="font-size:11px;color:#dc2626;font-weight:700;opacity:.6;">✗ Tidak Dapat Akses</span>
+    </div>`;
+    loginTableWrap.parentNode.replaceChild(vm, loginTableWrap);
+  }
+
+  // ======= 3. DASHBOARD — Stat Cards + Bar Chart =========
+  const dashKgrid = document.querySelector('#s-dashboard .kgrid');
+  if (dashKgrid) {
+    // Stat cards
+    const statGrid = document.createElement('div');
+    statGrid.className = 'stat-grid';
+    statGrid.innerHTML = `
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-num" style="color:var(--teal)">PM</div><div class="stat-lbl">Total Terdaftar</div></div>
+      <div class="stat-card"><div class="stat-icon">🔢</div><div class="stat-num" style="color:var(--blue)">Hari</div><div class="stat-lbl">Antrian Hari Ini</div></div>
+      <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-num" style="color:var(--coral)">—</div><div class="stat-lbl">Perlu Perhatian</div></div>`;
+    dashKgrid.parentNode.insertBefore(statGrid, dashKgrid);
+
+    // Bar chart
+    const barCard = document.createElement('div');
+    barCard.className = 'vis-card';
+    barCard.innerHTML = `<div class="vis-card-title">📈 Distribusi Status PM <span style="font-size:11px;font-weight:500;color:var(--ink4)">(Ilustrasi)</span></div>
+      <div class="vis-bar-wrap">
+        ${[
+          ['✅ Baik','68%','68%','linear-gradient(90deg,#22c55e,#16a34a)'],
+          ['🟡 Cukup Baik','20%','20%','linear-gradient(90deg,#f59e0b,#d97706)'],
+          ['⚠️ Perlu Pantau','9%','9%','linear-gradient(90deg,#ff6b6b,#dc2626)'],
+          ['🔴 Rujuk RS','3%','3%','linear-gradient(90deg,#7f1d1d,#991b1b)'],
+        ].map(([l,w,v,g])=>`
+          <div class="vb-row">
+            <div class="vb-label">${l}</div>
+            <div class="vb-track"><div class="vb-bar" style="width:${w};background:${g};">${w}</div></div>
+            <div class="vb-val">${v}</div>
+          </div>`).join('')}
+      </div>
+      <div class="vis-sub">* Ilustrasi — angka nyata dari data SIMKEDA Anda</div>`;
+    dashKgrid.parentNode.insertBefore(barCard, dashKgrid);
+  }
+
+  // ======= 4. ANTRIAN — Pulse Status + Donut =========
+  const antrianStatusCard = document.querySelector('#s-antrian .card');
+  if (antrianStatusCard) {
+    const pulseBlock = document.createElement('div');
+    pulseBlock.style.marginBottom = '12px';
+    pulseBlock.innerHTML = `
+      <div class="pulse-row"><div class="pulse-dot pdw"></div><div class="pulse-label">⏳ Menunggu</div><div class="pulse-desc">PM dalam antrean, belum dipanggil</div></div>
+      <div class="pulse-row"><div class="pulse-dot pdb"></div><div class="pulse-label">🩺 Sedang Diperiksa</div><div class="pulse-desc">PM sedang dalam ruang pemeriksaan</div></div>
+      <div class="pulse-row"><div class="pulse-dot pdn"></div><div class="pulse-label">✅ Selesai</div><div class="pulse-desc">Pemeriksaan tuntas, bisa pulang</div></div>
+      <div class="vis-donut-wrap">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#f0f4f8" stroke-width="18"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#22c55e" stroke-width="18" stroke-dasharray="113 113.2" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#3b82f6" stroke-width="18" stroke-dasharray="45 181.2" stroke-dashoffset="-113" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="68 158.2" stroke-dashoffset="-158" transform="rotate(-90 50 50)"/>
+          <text x="50" y="46" text-anchor="middle" font-size="10" font-weight="800" fill="#0d1b2a" font-family="Plus Jakarta Sans,sans-serif">Hari</text>
+          <text x="50" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#0d1b2a" font-family="Plus Jakarta Sans,sans-serif">Ini</text>
+        </svg>
+        <div class="vis-donut-legend">
+          <div class="vdl-item"><div class="vdl-dot" style="background:#22c55e"></div>Selesai<div class="vdl-pct">~50%</div></div>
+          <div class="vdl-item"><div class="vdl-dot" style="background:#3b82f6"></div>Diperiksa<div class="vdl-pct">~20%</div></div>
+          <div class="vdl-item"><div class="vdl-dot" style="background:#f59e0b"></div>Menunggu<div class="vdl-pct">~30%</div></div>
+        </div>
+      </div>
+      <div class="vis-sub">* Ilustrasi proporsi antrian harian</div>`;
+    antrianStatusCard.insertBefore(pulseBlock, antrianStatusCard.querySelector('.sgrid'));
+  }
+
+  // ======= 5. PENGUKURAN — Vital Scale Visual =========
+  const pengukuranSection = document.querySelector('#s-pengukuran .pg');
+  if (pengukuranSection) {
+    const vitalCard = document.createElement('div');
+    vitalCard.className = 'vis-card';
+    vitalCard.innerHTML = `<div class="vis-card-title">📊 Referensi Cepat Nilai Vital</div>
+      <div style="margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--ink4);margin-bottom:5px;">🌡️ Suhu Tubuh (°C)</div>
+        <div class="vscale">
+          <div class="vscale-seg" style="width:20%;background:#3b82f6;">Hipotermia<br>&lt;36</div>
+          <div class="vscale-seg" style="width:30%;background:#22c55e;">Normal<br>36–37.5</div>
+          <div class="vscale-seg" style="width:25%;background:#f59e0b;">Demam<br>37.5–39</div>
+          <div class="vscale-seg" style="width:25%;background:#ef4444;">Kritis<br>&gt;39°C</div>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--ink4);margin-bottom:5px;">💨 SpO2 (%)</div>
+        <div class="vscale">
+          <div class="vscale-seg" style="width:18%;background:#ef4444;">Kritis<br>&lt;90</div>
+          <div class="vscale-seg" style="width:12%;background:#f59e0b;">90–94</div>
+          <div class="vscale-seg" style="width:70%;background:#22c55e;">Normal ≥ 95%</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--ink4);margin-bottom:5px;">❤️ Tekanan Darah Sistolik (mmHg)</div>
+        <div class="vscale">
+          <div class="vscale-seg" style="width:15%;background:#3b82f6;">&lt;90<br>Rendah</div>
+          <div class="vscale-seg" style="width:30%;background:#22c55e;">Normal<br>90–130</div>
+          <div class="vscale-seg" style="width:25%;background:#f59e0b;">Tinggi<br>130–179</div>
+          <div class="vscale-seg" style="width:30%;background:#ef4444;">Kritis<br>≥180</div>
+        </div>
+      </div>
+      <div class="vis-sub" style="margin-top:10px;">Segmen merah → laporkan segera ke dokter sebelum melanjutkan.</div>`;
+    pengukuranSection.appendChild(vitalCard);
+  }
+
+  // ======= 6. RUJUKAN — Mini Timeline =========
+  const rujukanSection = document.querySelector('#s-rujukan .pg');
+  if (rujukanSection) {
+    const tlCard = document.createElement('div');
+    tlCard.className = 'vis-card';
+    tlCard.innerHTML = `<div class="vis-card-title">🗓️ Alur Waktu Proses Rujukan</div>
+      <div class="vis-tl">
+        ${[
+          {color:'var(--teal)',title:'📋 Indikasi Ditemukan',desc:'Dokter menemukan kondisi yang perlu rujukan saat pemeriksaan.',time:'Hari-H pemeriksaan'},
+          {color:'var(--blue)',title:'📝 Input Data di SIMKEDA',desc:'Petugas/Dokter mengisi form Rujukan — jenis, faskes tujuan, diagnosis.',time:'Hari-H atau H+1'},
+          {color:'var(--indigo)',title:'🏥 PM ke Faskes Tujuan',desc:'PM berangkat dengan surat rujukan fisik dari dokter.',time:'Sesuai jadwal faskes'},
+          {color:'var(--green)',title:'✅ Update Hasil Rujukan',desc:'Isi "Hasil / Laporan Kegiatan Rujukan" setelah PM kembali ke UPT.',time:'Setelah PM kembali'},
+        ].map(t=>`
+          <div class="vtl-item">
+            <div class="vtl-dot" style="color:${t.color};background:${t.color};"></div>
+            <div class="vtl-body">
+              <div class="vtl-title">${t.title}</div>
+              <div class="vtl-desc">${t.desc}</div>
+              <div class="vtl-time">${t.time}</div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    rujukanSection.appendChild(tlCard);
+  }
+
+  // ======= 7. LAP KASI — Bar Chart Penyakit Terbanyak =========
+  const lapkasiSection = document.querySelector('#s-lapkasi .pg');
+  if (lapkasiSection) {
+    const barCard2 = document.createElement('div');
+    barCard2.className = 'vis-card';
+    barCard2.innerHTML = `<div class="vis-card-title">🏥 Contoh: 5 Penyakit Terbanyak <span style="font-size:11px;font-weight:500;color:var(--ink4)">(Ilustrasi)</span></div>
+      <div class="vis-bar-wrap">
+        ${[
+          ['Hipertensi','82%','linear-gradient(90deg,#ef4444,#dc2626)'],
+          ['Stroke Non-Hemoragik','65%','linear-gradient(90deg,#f59e0b,#d97706)'],
+          ['Diabetes Melitus','48%','linear-gradient(90deg,#3b82f6,#2563eb)'],
+          ['Cedera Medula Spinalis','35%','linear-gradient(90deg,#8b5cf6,#7c3aed)'],
+          ['Amputasi','22%','linear-gradient(90deg,#22c55e,#16a34a)'],
+        ].map(([l,w,g])=>`
+          <div class="vb-row">
+            <div class="vb-label">${l}</div>
+            <div class="vb-track"><div class="vb-bar" style="width:${w};background:${g};">${w}</div></div>
+            <div class="vb-val">${w}</div>
+          </div>`).join('')}
+      </div>
+      <div class="vis-sub">* Ilustrasi — angka nyata berdasarkan periode yang dipilih di Laporan Kasi</div>`;
+    lapkasiSection.appendChild(barCard2);
+  }
+
+}); // end DOMContentLoaded
+</script>
+</body>
+</html>
